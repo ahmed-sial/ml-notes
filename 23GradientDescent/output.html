@@ -1,0 +1,173 @@
+<p>Gradient descent is a method for unconstrained mathematical
+optimization. It is a first-order iterative algorithm for minimizing a
+differentiable multivariate function.</p>
+<p>The idea is to take repeated steps in the opposite direction of the
+gradient (or approximate gradient) of the function at the current point,
+because this is the direction of steepest descent. Conversely, stepping
+in the direction of the gradient will lead to a trajectory that
+maximizes that function; the procedure is then known as gradient ascent.
+It is particularly useful in machine learning for minimizing the cost or
+loss function. Gradient descent should not be confused with local search
+algorithms, although both are iterative methods for optimization.</p>
+<p>Gradient descent is a general algorithm that not only applies to
+linear regression, but to others also.</p>
+<h2 id="explanation">Explanation</h2>
+<h2 id="effect-of-loss-function-on-gd">Effect of loss function on
+GD</h2>
+<p><img src="./GradientDescent_1.jpg"
+alt="“Gradient Descent Image 1”" /> <img src="./GradientDescent_2.jpg"
+alt="“Gradient Descent Image 2”" /> <img src="./GradientDescent_3.jpg"
+alt="“Gradient Descent Image 3”" /> <img src="./GradientDescent_4.jpg"
+alt="“Gradient Descent Image 4”" /> <img src="./GradientDescent_5.jpg"
+alt="“Gradient Descent Image 5”" /> <img src="./GradientDescent_6.jpg"
+alt="“Gradient Descent Image 6”" /> <img src="./GradientDescent_7.jpg"
+alt="“Gradient Descent Image 7”" /> <img src="./GradientDescent_8.jpg"
+alt="“Gradient Descent Image 8”" /> <img src="./GradientDescent_9.jpg"
+alt="“Gradient Descent Image 9”" /> <img src="./GradientDescent_10.jpg"
+alt="“Gradient Descent Image 10”" /> <img src="./GradientDescent_11.jpg"
+alt="“Gradient Descent Image 11”" /> <img src="./GradientDescent_12.jpg"
+alt="“Gradient Descent Image 12”" /> #### 1. Convex Loss Functions</p>
+<ul>
+<li><strong>Shape:</strong> A convex bowl (e.g., Mean Squared Error for
+linear regression).</li>
+<li><strong>Effect:</strong>
+<ul>
+<li>Only one global minimum exists.</li>
+<li>Gradient descent is guaranteed to converge (if the learning rate is
+appropriate).</li>
+<li>No risk of getting stuck in local minima.</li>
+</ul></li>
+</ul>
+<p><strong>Example:</strong> Linear regression with squared error.</p>
+<h4 id="non-convex-loss-functions">2. Non-Convex Loss Functions</h4>
+<ul>
+<li><p><strong>Shape:</strong> Bumpy with many valleys, hills, and flat
+regions (e.g., neural networks with many layers).</p></li>
+<li><p><strong>Effect:</strong></p>
+<ul>
+<li>Multiple local minima exist — gradient descent may stop at a local
+minimum instead of the global one.</li>
+<li>Saddle points (flat regions where gradient ≈ 0 but not a min/max)
+can slow down training.</li>
+<li>Optimization becomes harder; techniques like momentum, Adam, or
+learning rate schedules are used to escape poor minima.</li>
+</ul></li>
+</ul>
+<p><strong>Example:</strong> Deep neural networks (cross-entropy loss
+with nonlinear activations).</p>
+<h4 id="smooth-vs.-non-smooth-loss">3. Smooth vs. Non-Smooth Loss</h4>
+<ul>
+<li>Smooth loss (e.g., squared error, cross-entropy):
+<ul>
+<li>Gradient descent works nicely since gradients exist everywhere.</li>
+</ul></li>
+<li>Non-smooth loss (e.g., hinge loss in SVMs, L1 regularization):
+<ul>
+<li>Gradient isn’t well-defined at some points → use subgradient methods
+instead of vanilla gradient descent.</li>
+</ul></li>
+</ul>
+<h4 id="strongly-convex-vs.-weakly-convex">4. Strongly Convex vs. Weakly
+Convex</h4>
+<ul>
+<li>Strongly convex → steeper curves → faster convergence.</li>
+<li>Weakly convex → flatter regions → slower convergence, small
+gradients → might need smaller learning rates.</li>
+</ul>
+<h2 id="effect-of-data-function-on-gd">Effect of data function on
+GD</h2>
+<h4 id="size-of-data">1. Size of Data</h4>
+<ul>
+<li>Small dataset:
+<ul>
+<li>Loss surface may be noisy (not representative of true
+distribution).</li>
+<li>Gradient descent might overfit quickly.</li>
+</ul></li>
+<li>Large dataset:
+<ul>
+<li>Loss surface is smoother and closer to the “true” function.</li>
+<li>Gradient descent converges more reliably.</li>
+<li>But computing gradients on all data is expensive → leads to
+mini-batch / stochastic gradient descent.</li>
+</ul></li>
+</ul>
+<h4 id="quality-of-data">2. Quality of Data</h4>
+<ul>
+<li>Noisy data:
+<ul>
+<li>Adds random fluctuations to the loss surface → gradients point in
+inconsistent directions.</li>
+<li>Can cause oscillations or slow convergence.</li>
+</ul></li>
+<li>Clean data:
+<ul>
+<li>Produces smoother gradients → faster, more stable descent.</li>
+</ul></li>
+</ul>
+<h4 id="feature-scaling">3. Feature Scaling</h4>
+<ul>
+<li>If features are on different scales (e.g., one feature in [0,1],
+another in [0,1000]):
+<ul>
+<li><p>Loss contours become stretched ellipses.</p></li>
+<li><p>Gradient descent zigzags slowly toward the minimum.</p></li>
+<li><p><strong>Solution:</strong> Standardization / normalization →
+circular contours → faster convergence.</p></li>
+</ul></li>
+</ul>
+<h4 id="redundant-irrelevant-features">4. Redundant / Irrelevant
+Features</h4>
+<ul>
+<li>More irrelevant features → higher dimensional space → noisy
+gradients, harder optimization.</li>
+<li>Feature selection or regularization (L1/L2) helps.</li>
+</ul>
+<h4 id="class-balance-in-classification-tasks">5. Class Balance (in
+classification tasks)</h4>
+<ul>
+<li>If dataset is imbalanced (e.g., 90% class A, 10% class B):
+<ul>
+<li>Loss function is biased toward majority class.</li>
+<li>Gradient descent may find a solution that ignores minority
+class.</li>
+<li>Fix: resampling, weighted loss.</li>
+</ul></li>
+</ul>
+<h2 id="effect-of-learning-rate-function-on-gd">Effect of learning rate
+function on GD</h2>
+<h4 id="too-small-learning-rate-η-0">1. Too Small Learning Rate (η →
+0)</h4>
+<ul>
+<li>Gradient descent takes tiny steps.</li>
+<li>Converges very slowly.</li>
+<li>Might get stuck in flat regions or saddle points for a long
+time.</li>
+<li>Safe but inefficient.</li>
+</ul>
+<h4 id="optimal-learning-rate">2. Optimal Learning Rate</h4>
+<ul>
+<li>Steps are just right: large enough to make progress, small enough to
+remain stable.</li>
+<li>Converges fastest to the minimum.</li>
+<li>Usually found by experimentation, schedules, or adaptive optimizers
+(Adam, RMSProp).</li>
+</ul>
+<h4 id="too-large-learning-rate">3. Too Large Learning Rate</h4>
+<ul>
+<li>Steps are too big: overshoots the minimum.</li>
+<li>Loss may oscillate instead of decreasing.</li>
+<li>In extreme cases, the algorithm diverges (loss → infinity).</li>
+</ul>
+<h4 id="dynamic-learning-rates">4. Dynamic Learning Rates</h4>
+<ul>
+<li>Learning rate schedules (decay, step, exponential, cosine):
+<ul>
+<li>Start big → faster exploration.</li>
+<li>Gradually shrink → fine-tune near minimum.</li>
+</ul></li>
+<li>Adaptive optimizers (Adam, Adagrad, RMSProp):
+<ul>
+<li>Automatically adjust learning rates per parameter.</li>
+</ul></li>
+</ul>
